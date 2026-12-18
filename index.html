@@ -71,6 +71,7 @@ footer a{color:var(--red);font-weight:600;text-decoration:none}footer a:hover{te
 @media(max-width:820px){.hero .wrap,.two{grid-template-columns:1fr}.art{max-width:280px;justify-self:center}.stats{grid-template-columns:repeat(2,1fr)}.stats div{border-bottom:1px solid var(--line)}
 .paths,.flow,.skema,.grid2{grid-template-columns:1fr}.flow div{border-right:0;border-bottom:1px solid var(--line)}.rail{position:static}.rail ul{display:none}.card{padding:22px}.brand img:first-child{height:30px}.brand img:last-child{height:38px}}
 .rv{opacity:0;transform:perspective(900px) translateY(40px) rotateX(18deg) scale(.96);transform-origin:50% 100%;transition:opacity .7s ease,transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.bub{position:fixed;z-index:9999;border-radius:50%;pointer-events:none;border:2px solid rgba(214,0,28,.55);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95),rgba(214,0,28,.14) 62%)}.bub.g{border-color:rgba(108,100,100,.5);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95),rgba(108,100,100,.14) 62%)}.bub.ring{background:none;border-width:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header class="top"><div class="bar">
@@ -229,6 +230,12 @@ $('#next').onclick=()=>{if(!check(cur))return;cur==3?send():show(cur+1)};$('#bac
 /* animasi 3D saat di-scroll: kelas rv dipasang lewat JS, jadi tanpa JS konten tetap tampil */
 const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('.stats>div,.paths>.path,.flow,.skema>.sk,details,.blk h2,.blk .lead,.blk .btns').forEach(el=>{const i=[...el.parentNode.children].indexOf(el);el.classList.add('rv');el.style.setProperty('--d',(i%4)*.09+'s');io.observe(el)});
+/* gelembung saat diklik/disentuh (tidak muncul di kolom isian) */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('pointerdown',e=>{if(e.target.closest('input,textarea,select'))return;
+const mk=(sz,cls)=>{const b=document.createElement('i');b.className='bub '+cls;b.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX-sz/2}px;top:${e.clientY-sz/2}px`;document.body.appendChild(b);return b};
+mk(14,'ring').animate([{transform:'scale(.4)',opacity:.9},{transform:'scale(4.2)',opacity:0}],{duration:600,easing:'ease-out'}).onfinish=function(){this.effect.target.remove()};
+for(let i=0;i<9;i++){const sz=7+Math.random()*17,a=Math.random()*6.283,d=30+Math.random()*55,b=mk(sz,Math.random()<.3?'g':'');
+b.animate([{transform:'translate(0,0) scale(.3)',opacity:.95},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-34}px) scale(1)`,opacity:0}],{duration:650+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>b.remove()}});
 /* miring 3D logo PKM mengikuti kursor */
 const art=$('.art'),pl=$('.plate');
 if(art&&matchMedia('(hover:hover)').matches){art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pl.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg)`});art.addEventListener('pointerleave',()=>pl.style.transform='')}
