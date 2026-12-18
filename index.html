@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pendataan PKM 2027 – Telkom University Purwokerto</title>
+<style>
+:root{--m:#7b1c2e;--ink:#2b1b1f;--mute:#6f5f63;--bg:#fbf7f6;--line:#e4d6d9;--ok:#1d7a4d}
+@media(prefers-color-scheme:dark){:root{--m:#e88a9b;--ink:#f3e9eb;--mute:#b9a7ab;--bg:#1b1315;--line:#3b2c30}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 18px 64px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;color:var(--m);margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 20px}.note{border-left:3px solid var(--m);padding:2px 14px;margin:0 0 24px}
+ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:16px 8px;margin:0 0 28px;border:1px solid var(--line);border-radius:16px}
+li{text-align:center;font-size:13px;color:var(--mute)}li span{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;font-weight:700}
+li b{display:block;font-size:14px;color:var(--ink)}li small{display:block}
+li.now span{background:var(--m);color:var(--bg);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--m)}li.now b{color:var(--m)}
+li.done span{background:var(--ok);color:#fff}
+h2{font-size:26px;color:var(--m);margin:0 0 4px}label.q,.q{display:block;font-weight:600;margin:18px 0 6px}
+.q i{color:var(--m);font-style:normal}.hint{font-size:14px;color:var(--mute);margin:-2px 0 6px;font-weight:400}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:11px 12px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--m);outline-offset:1px}textarea{min-height:96px;resize:vertical}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.opt:has(input:checked){border-color:var(--m);background:color-mix(in srgb,var(--m) 8%,transparent)}.opt input{margin-top:5px;accent-color:var(--m)}
+.box{margin-top:6px}.row{display:flex;gap:10px;justify-content:space-between;margin-top:28px}
+button,.btn{font:inherit;font-weight:600;padding:12px 22px;border-radius:999px;border:1px solid var(--m);background:var(--m);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-block}
+button.alt{background:transparent;color:var(--m)}button:disabled{opacity:.5}#err{color:#c0392b;min-height:24px;margin-top:14px;font-weight:600}
+.hp{position:absolute;left:-9999px}.done-box{padding:18px;border:1px solid var(--line);border-radius:14px;margin:14px 0}
+@media(max-width:560px){li small{display:none}li b{font-size:12px}}
+</style></head><body><main>
+<h1>Pendataan PKM 2027</h1>
+<p class="sub">Program Kreativitas Mahasiswa · Telkom University Purwokerto</p>
+<p class="note">Isi data diri, status tim, dan judul. Belum punya tim atau judul? Boleh dilewati dulu. Belum perlu mengunggah proposal.</p>
+<ol id="bar"></ol>
+<form id="f" novalidate autocomplete="on">
+<input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<section class="step" data-n="1"><h2>Data diri</h2><p class="hint">Isian bertanda * wajib diisi.</p>
+<label class="q" for="nama">Nama lengkap <i>*</i></label><input type="text" id="nama" name="nama" data-req>
+<label class="q" for="nim">NIM <i>*</i></label><input type="text" id="nim" name="nim" inputmode="numeric" data-req>
+<label class="q" for="prodi">Program studi <i>*</i></label>
+<select id="prodi" name="prodi" data-req><option value="">Pilih program studi</option>
+<option>S1 Teknik Informatika</option><option>S1 Rekayasa Perangkat Lunak</option><option>S1 Sistem Informasi</option><option>S1 Sains Data</option><option>S1 Bisnis Digital</option><option>S1 Teknik Telekomunikasi</option><option>S1 Teknik Elektro</option><option>S1 Teknik Biomedis</option><option>S1 Teknik Industri</option><option>S1 Teknik Logistik</option><option>S1 Teknologi Pangan</option><option>S1 Desain Komunikasi Visual</option><option>S1 Desain Produk</option><option>D3 Teknik Telekomunikasi</option></select>
+<label class="q" for="wa">Nomor WhatsApp aktif <i>*</i></label><input type="tel" id="wa" name="wa" placeholder="08xxxxxxxxxx" data-req data-type="wa">
+<label class="q" for="email">Email <i>*</i></label><input type="email" id="email" name="email" data-req data-type="email">
+<div class="q">Apakah kamu sudah punya tim PKM? <i>*</i></div>
+<label class="opt"><input type="radio" name="statusTim" value="Sudah punya tim (lengkap)" data-req>Sudah punya tim, anggota sudah lengkap</label>
+<label class="opt"><input type="radio" name="statusTim" value="Sudah punya tim (butuh anggota)">Sudah punya tim, tapi masih butuh anggota</label>
+<label class="opt"><input type="radio" name="statusTim" value="Belum punya tim">Belum punya tim</label>
+</section>
+
+<section class="step" data-n="2" hidden><h2>Tim</h2>
+<div class="box" id="boxTim" hidden>
+<label class="q" for="namaTim">Nama tim <i>*</i></label><input type="text" id="namaTim" name="namaTim" data-req>
+<label class="q" for="ketua">Nama ketua <i>*</i></label><input type="text" id="ketua" name="ketua" data-req>
+<label class="q" for="anggota">Daftar anggota <i>*</i></label><p class="hint">Satu orang per baris: Nama – NIM – Prodi</p><textarea id="anggota" name="anggota" data-req></textarea>
+<label class="q" for="dosen">Dosen pembimbing (opsional)</label><input type="text" id="dosen" name="dosen">
+<label class="q" for="ormawa">ORMAWA / Study Club (opsional, isi "-" jika tidak ada)</label><input type="text" id="ormawa" name="ormawa">
+<div class="box" id="boxButuh" hidden><label class="q" for="butuh">Butuh anggota dari prodi apa?</label><input type="text" id="butuh" name="butuhAnggota" placeholder="Contoh: Teknik Biomedis, Desain Komunikasi Visual"></div>
+</div>
+<div class="box" id="boxCari" hidden>
+<div class="q">Skema PKM yang diminati <i>*</i></div><p class="hint">Boleh pilih lebih dari satu.</p>
+<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-RE" data-req>PKM-RE (Riset Eksakta)</label>
+<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-PM">PKM-PM (Pengabdian Masyarakat)</label>
+<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-PI">PKM-PI (Penerapan Iptek)</label>
+<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-K">PKM-K (Kewirausahaan)</label>
+<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-KC">PKM-KC (Karsa Cipta)</label>
+<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-KI">PKM-KI (Karya Inovatif)</label>
+<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-GFT">PKM-GFT (Gagasan Futuristik Tertulis)</label>
+<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-VGK">PKM-VGK (Video Gagasan Konstruktif)</label>
+<label class="opt"><input type="checkbox" name="skemaMinat" value="Belum tahu">Belum tahu</label>
+<label class="q" for="keahlian">Bidang keahlian atau minat <i>*</i></label><input type="text" id="keahlian" name="keahlian" placeholder="Contoh: web dev, IoT, desain, riset pangan" data-req>
+<label class="q" for="ide">Ada ide topik? (opsional)</label><textarea id="ide" name="ide"></textarea>
+</div></section>
+
+<section class="step" data-n="3" hidden><h2>Judul</h2>
+<div class="q">Apakah kamu/timmu sudah punya judul PKM? <i>*</i></div>
+<label class="opt"><input type="radio" name="statusJudul" value="Sudah punya judul" data-req>Sudah punya judul</label>
+<label class="opt"><input type="radio" name="statusJudul" value="Belum punya judul">Belum, lewati saja</label>
+<div class="box" id="boxJudul" hidden>
+<label class="q" for="skema">Skema PKM <i>*</i></label>
+<select id="skema" name="skema" data-req><option value="">Pilih skema</option><option>PKM-RE</option><option>PKM-PM</option><option>PKM-PI</option><option>PKM-K</option><option>PKM-KC</option><option>PKM-KI</option><option>PKM-GFT</option><option>PKM-VGK</option><option>Belum menentukan skema</option></select>
+<label class="q" for="judul">Judul proposal <i>*</i></label><textarea id="judul" name="judul" data-req style="min-height:70px"></textarea>
+<label class="q" for="deskripsi">Deskripsi singkat ide (opsional)</label><p class="hint">Maksimal sekitar 150 kata.</p><textarea id="deskripsi" name="deskripsi"></textarea>
+</div></section>
+
+<section class="step" data-n="4" hidden><h2>Terima kasih, datamu sudah tercatat</h2><div id="after"></div></section>
+
+<div id="err" role="alert"></div>
+<div class="row" id="nav"><button type="button" class="alt" id="back">Kembali</button><button type="button" id="next">Lanjut</button></div>
+</form></main>
+<script>
+
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyHj2ekQJa6dFLXabGS9WS0AGrfzMOHyfIAZ3_RMkwjK_5aJnDhNMT-HXUjeru36Ro/exec";
+const LINK_CARI = "https://chat.whatsapp.com/GANTI_LINK_GRUP_CARI_TIM";
+const LINK_PEJUANG = "https://chat.whatsapp.com/J74h7IiUIzg9nfOZsd29p7?mode=gi_t";
+// ============================================
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],f=$('#f');let cur=1;
+const T=["Data diri","Tim","Judul","Selesai"];
+function bar(){$('#bar').innerHTML=T.map((t,i)=>{const n=i+1,s=(n<cur||cur==4)?'done':n==cur?'now':'todo';
+return `<li class="${s}"><span>${s=='done'?'✓':n}</span><b>${t}</b><small>${s=='done'?'Selesai':s=='now'?'Sedang diisi':'Belum dimulai'}</small></li>`}).join('')}
+function show(n){cur=n;$$('.step').forEach(s=>s.hidden=s.dataset.n!=n);$('#err').textContent='';
+$('#back').style.visibility=(n==1||n==4)?'hidden':'visible';$('#next').textContent=n==3?'Kirim data':'Lanjut';
+if(n==4)$('#nav').hidden=true;bar();scrollTo({top:0,behavior:'smooth'})}
+const val=n=>f.elements[n]?f.elements[n].value:'';
+f.addEventListener('change',()=>{const t=val('statusTim'),j=val('statusJudul');
+$('#boxTim').hidden=!t.startsWith('Sudah');$('#boxButuh').hidden=t!=='Sudah punya tim (butuh anggota)';
+$('#boxCari').hidden=t!=='Belum punya tim';$('#boxJudul').hidden=j!=='Sudah punya judul'});
+function fail(el,m){$('#err').textContent=m;el.focus();return false}
+function check(n){for(const el of $$(`.step[data-n="${n}"] [data-req]`)){if(el.closest('[hidden]'))continue;
+if(el.type=='radio'||el.type=='checkbox'){if(!f.querySelector(`[name="${el.name}"]:checked`))return fail(el,'Pilih salah satu opsi yang wajib diisi.');continue}
+const v=el.value.trim();if(!v)return fail(el,'Masih ada isian wajib (*) yang kosong.');
+if(el.dataset.type=='email'&&!/^\S+@\S+\.\S+$/.test(v))return fail(el,'Format email belum benar.');
+if(el.dataset.type=='wa'&&v.replace(/\D/g,'').length<9)return fail(el,'Nomor WhatsApp belum benar.')}return true}
+async function send(){if(f.hp.value)return;if(!ENDPOINT.startsWith('http'))return($('#err').textContent='Alamat Apps Script belum diisi di index.html.');
+const d={};for(const[k,v]of new FormData(f))d[k]=d[k]?d[k]+', '+v:v;
+$$('.box[hidden] [name]').forEach(e=>delete d[e.name]);delete d.hp;const b=$('#next');b.disabled=true;b.textContent='Mengirim…';
+try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+const cari=d.statusTim!=='Sudah punya tim (lengkap)',l=cari?LINK_CARI:LINK_PEJUANG;
+$('#after').innerHTML=`<p>${cari?'Langkah berikutnya: gabung grup <b>Cari Tim PKM TUP 2027</b> untuk bertemu calon anggota atau tim.':'Langkah berikutnya: gabung grup <b>Pejuang PKM TUP 2027</b> untuk info dan pengumuman.'}</p><div class="done-box"><a class="btn" href="${l}" target="_blank" rel="noopener">Gabung grup WhatsApp</a></div>`;
+show(4)}catch(e){$('#err').textContent='Gagal mengirim. Periksa koneksi internet lalu coba lagi.';b.disabled=false;b.textContent='Kirim data'}}
+$('#next').onclick=()=>{if(!check(cur))return;cur==3?send():show(cur+1)};
+$('#back').onclick=()=>show(cur-1);show(1);
+</script></body></html>
