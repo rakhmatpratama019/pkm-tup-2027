@@ -67,7 +67,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--red);box-sh
 .skema{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:86px 1fr;gap:4px 14px}
 .sk b{font-family:var(--h);color:var(--red);grid-row:span 2}.sk strong{font-size:15px}.sk span{color:var(--mute);font-size:14px}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{color:var(--mute);margin:8px 0 0}
-footer{text-align:center;color:var(--mute);font-size:13px;padding:40px 20px}.hp{position:absolute;left:-9999px}
+footer a{color:var(--red);font-weight:600;text-decoration:none}footer a:hover{text-decoration:underline}footer{text-align:center;color:var(--mute);font-size:13px;padding:40px 20px}.hp{position:absolute;left:-9999px}
 @media(max-width:820px){.hero .wrap,.two{grid-template-columns:1fr}.art{display:none}.stats{grid-template-columns:repeat(2,1fr)}.stats div{border-bottom:1px solid var(--line)}
 .paths,.flow,.skema,.grid2{grid-template-columns:1fr}.flow div{border-right:0;border-bottom:1px solid var(--line)}.rail{position:static}.rail ul{display:none}.card{padding:22px}.brand img:first-child{height:30px}.brand img:last-child{height:38px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -92,8 +92,10 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:40px 20px}.hp{
 <div class="path"><h3>Tim sudah lengkap</h3><p>Catat nama tim, anggota, dan judulmu, lalu gabung grup Pejuang PKM TUP 2027.</p><button data-jalur="Sudah punya tim (lengkap)">Pilih jalur ini</button></div>
 <div class="path"><h3>Tim masih butuh anggota</h3><p>Daftarkan timmu dan sebutkan prodi yang dicari. Kamu akan diarahkan ke grup Cari Tim.</p><button data-jalur="Sudah punya tim (butuh anggota)">Pilih jalur ini</button></div>
 <div class="path"><h3>Belum punya tim</h3><p>Pilih skema yang kamu minati dan ceritakan keahlianmu. Cari tim lewat grup Cari Tim.</p><button data-jalur="Belum punya tim">Pilih jalur ini</button></div></div></section>
-<section class="blk" style="padding-bottom:60px"><h2>Cuma tiga langkah</h2><p class="lead">Kurang dari lima menit.</p>
-<div class="flow"><div><b>Isi data diri</b><span>Nama, NIM, prodi, dan kontak.</span></div><div><b>Atur tim</b><span>Data tim, atau minat dan keahlianmu.</span></div><div><b>Catat judul</b><span>Belum ada judul? Boleh dilewati.</span></div></div></section></div></main>
+<section class="blk"><h2>Cuma tiga langkah</h2><p class="lead">Kurang dari lima menit.</p>
+<div class="flow"><div><b>Isi data diri</b><span>Nama, NIM, prodi, dan kontak.</span></div><div><b>Atur tim</b><span>Data tim, atau minat dan keahlianmu.</span></div><div><b>Catat judul</b><span>Belum ada judul? Boleh dilewati.</span></div></div></section>
+<!-- INFO SELENGKAPNYA: ganti link Instagram di sini jika berubah -->
+<section class="blk" style="padding-bottom:60px"><h2>Info selengkapnya</h2><p class="lead">Pengumuman dan kabar terbaru seputar PKM diunggah di Instagram.</p><div class="btns"><a class="btn" href="https://www.instagram.com/kemahasiswaan.telkomunivpwt/" target="_blank" rel="noopener">@kemahasiswaan.telkomunivpwt</a><a class="btn alt" href="https://www.instagram.com/satriamuda_universitastelkom/" target="_blank" rel="noopener">@satriamuda_universitastelkom</a></div></section></div></main>
 
 <!-- DAFTAR -->
 <main class="view" id="v-daftar"><div class="wrap two">
@@ -173,7 +175,8 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:40px 20px}.hp{
 <details><summary>Siapa yang mengisi formulir untuk satu tim?</summary><p>Cukup satu orang, biasanya ketua. Anggota yang masih mencari tim mengisi sendiri lewat jalur Belum punya tim.</p></details>
 <details><summary>Apa bedanya dua grup WhatsApp?</summary><p>Grup Cari Tim untuk mempertemukan mahasiswa yang belum punya tim dengan tim yang butuh anggota. Grup Pejuang PKM TUP 2027 untuk tim yang sudah lengkap, berisi info dan pengumuman.</p></details>
 <details><summary>Apakah ini pengumpulan proposal?</summary><p>Bukan. Ini baru pendataan tim dan judul. Pengumpulan proposal diumumkan terpisah.</p></details></section></div></main>
-<footer>Pusat Prestasi Satria Muda · Kemahasiswaan Telkom University Purwokerto</footer>
+<!-- FOOTER: link Instagram -->
+<footer><a href="https://www.instagram.com/satriamuda_universitastelkom/" target="_blank" rel="noopener">Pusat Prestasi Satria Muda</a> · <a href="https://www.instagram.com/kemahasiswaan.telkomunivpwt/" target="_blank" rel="noopener">Kemahasiswaan Telkom University Purwokerto</a></footer>
 
 <script>
 // === GANTI 3 BARIS INI (lihat TUTORIAL.md) ===
