@@ -1,51 +1,116 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pendataan PKM 2027 – Telkom University Purwokerto</title>
+<title>PKM 2027 – Telkom University Purwokerto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--m:#7b1c2e;--ink:#2b1b1f;--mute:#6f5f63;--bg:#fbf7f6;--line:#e4d6d9;--ok:#1d7a4d}
-@media(prefers-color-scheme:dark){:root{--m:#e88a9b;--ink:#f3e9eb;--mute:#b9a7ab;--bg:#1b1315;--line:#3b2c30}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:32px 18px 64px}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.05;color:var(--m);margin:0 0 6px;letter-spacing:-.02em}
-.sub{color:var(--mute);margin:0 0 20px}.note{border-left:3px solid var(--m);padding:2px 14px;margin:0 0 24px}
-ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:16px 8px;margin:0 0 28px;border:1px solid var(--line);border-radius:16px}
-li{text-align:center;font-size:13px;color:var(--mute)}li span{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;font-weight:700}
-li b{display:block;font-size:14px;color:var(--ink)}li small{display:block}
-li.now span{background:var(--m);color:var(--bg);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--m)}li.now b{color:var(--m)}
-li.done span{background:var(--ok);color:#fff}
-h2{font-size:26px;color:var(--m);margin:0 0 4px}label.q,.q{display:block;font-weight:600;margin:18px 0 6px}
-.q i{color:var(--m);font-style:normal}.hint{font-size:14px;color:var(--mute);margin:-2px 0 6px;font-weight:400}
-input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:11px 12px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--m);outline-offset:1px}textarea{min-height:96px;resize:vertical}
-.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
-.opt:has(input:checked){border-color:var(--m);background:color-mix(in srgb,var(--m) 8%,transparent)}.opt input{margin-top:5px;accent-color:var(--m)}
-.box{margin-top:6px}.row{display:flex;gap:10px;justify-content:space-between;margin-top:28px}
-button,.btn{font:inherit;font-weight:600;padding:12px 22px;border-radius:999px;border:1px solid var(--m);background:var(--m);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-block}
-button.alt{background:transparent;color:var(--m)}button:disabled{opacity:.5}#err{color:#c0392b;min-height:24px;margin-top:14px;font-weight:600}
-.hp{position:absolute;left:-9999px}.done-box{padding:18px;border:1px solid var(--line);border-radius:14px;margin:14px 0}
-@media(max-width:560px){li small{display:none}li b{font-size:12px}}
-</style></head><body><main>
-<h1>Pendataan PKM 2027</h1>
-<p class="sub">Program Kreativitas Mahasiswa · Telkom University Purwokerto</p>
-<p class="note">Isi data diri, status tim, dan judul. Belum punya tim atau judul? Boleh dilewati dulu. Belum perlu mengunggah proposal.</p>
-<ol id="bar"></ol>
-<form id="f" novalidate autocomplete="on">
-<input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+:root{--red:#d6001c;--red-d:#9b0014;--tint:#fdecee;--ink:#2f2b2b;--mute:#6c6464;--bg:#f5f3f2;--line:#e4dedd;--ok:#1d7a4d;--h:"Montserrat","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--h);margin:0;letter-spacing:-.01em;line-height:1.12}
+a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}.brand img:first-child{height:36px}.brand img:last-child{height:44px}.brand i{width:1px;height:34px;background:var(--line)}
+nav{display:flex;gap:4px}nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 16px;border-radius:999px;color:var(--mute);transition:background .2s,color .2s}
+nav a:hover{background:var(--bg)}nav a.on{background:var(--red);color:#fff}
+/* views */
+.view{display:none}.view.on{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* hero */
+.hero{background:linear-gradient(120deg,#fff 55%,var(--tint));border-bottom:1px solid var(--line);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(32px,5.2vw,54px);font-weight:800;color:var(--ink)}.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{color:var(--mute);max-width:46ch;margin:16px 0 26px;font-size:17px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn,button{font:600 15px/1 var(--h);padding:14px 24px;border-radius:12px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,background .2s}
+.btn:active,button:active{transform:scale(.97)}.btn:hover,button:hover{background:var(--red-d);border-color:var(--red-d)}
+.btn.alt,button.alt{background:transparent;color:var(--red)}.btn.alt:hover,button.alt:hover{background:var(--tint);color:var(--red-d)}
+button:disabled{opacity:.55;cursor:wait}
+.art{width:100%;max-width:420px;justify-self:end}.art .r1{animation:sw 9s ease-in-out infinite alternate}.art .r2{animation:sw 12s ease-in-out infinite alternate-reverse}.art .dot{animation:fl 6s ease-in-out infinite alternate}
+@keyframes sw{to{transform:translate(16px,-10px)}}@keyframes fl{to{transform:translateY(14px)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid var(--line);border-radius:16px;margin:-30px 0 0;position:relative}
+.stats div{padding:18px 14px;text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font:800 30px/1.1 var(--h);color:var(--red)}.stats span{font-size:13px;color:var(--mute)}
+section.blk{padding:52px 0 0}section.blk h2{font-size:28px;margin-bottom:6px}.lead{color:var(--mute);margin:0 0 22px}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.path{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.path h3{font-size:19px}.path p{margin:0;color:var(--mute);flex:1}.path button{align-self:flex-start;padding:11px 18px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:14px}
+.flow div{padding:20px 22px;border-right:1px solid var(--line)}.flow div:last-child{border:0}.flow b{font-family:var(--h);display:block;margin-bottom:4px}.flow span{color:var(--mute);font-size:15px}
+/* daftar */
+.two{display:grid;grid-template-columns:250px 1fr;gap:28px;padding-top:36px;padding-bottom:60px;align-items:start}
+.rail{position:sticky;top:84px}.rail h2{font-size:22px;margin-bottom:14px}
+.pb{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:16px}.pb i{display:block;height:100%;width:0;background:var(--red);transition:width .5s ease}
+.rail ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rail li{padding:10px 12px;border-radius:10px;font-weight:600;color:var(--mute);display:flex;justify-content:space-between;transition:background .25s,color .25s}
+.rail li small{font-weight:500}.rail li.now{background:var(--tint);color:var(--red-d)}.rail li.done{color:var(--ok)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px}
+.step{animation:slide .4s ease both}.step[hidden]{display:none}@keyframes slide{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+.step h2{font-size:26px}.hint{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.q{display:block;font-weight:600;margin:20px 0 6px}.q i{color:var(--red);font-style:normal}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:12px 14px;font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:10px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px var(--tint)}textarea{min-height:100px;resize:vertical}
+.bad{border-color:var(--red)!important;box-shadow:0 0 0 3px var(--tint)!important}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover{border-color:#c9bdbc}.opt:has(input:checked){border-color:var(--red);background:var(--tint)}.opt input{margin-top:5px;accent-color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.box{margin-top:4px}
+.wc{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-top:6px}.wc.over{color:var(--red);font-weight:700}
+.wc.over+*{}textarea.over{border-color:var(--red);background:#fff7f8}
+#err{margin-top:16px;padding:0;color:var(--red);font-weight:700;min-height:0}#err:not(:empty){padding:11px 14px;background:var(--tint);border-left:4px solid var(--red);border-radius:8px;animation:in .25s}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.ok{text-align:center;padding:10px 0}.ok svg{width:84px;height:84px}.ok circle{fill:none;stroke:var(--ok);stroke-width:4;stroke-dasharray:226;stroke-dashoffset:226;animation:dr .7s ease forwards}.ok path{fill:none;stroke:var(--ok);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:dr .4s .6s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}.ok h2{margin:10px 0 8px}.ok p{color:var(--mute);max-width:46ch;margin:0 auto 20px}
+/* info */
+.skema{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:86px 1fr;gap:4px 14px}
+.sk b{font-family:var(--h);color:var(--red);grid-row:span 2}.sk strong{font-size:15px}.sk span{color:var(--mute);font-size:14px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{color:var(--mute);margin:8px 0 0}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:40px 20px}.hp{position:absolute;left:-9999px}
+@media(max-width:820px){.hero .wrap,.two{grid-template-columns:1fr}.art{display:none}.stats{grid-template-columns:repeat(2,1fr)}.stats div{border-bottom:1px solid var(--line)}
+.paths,.flow,.skema,.grid2{grid-template-columns:1fr}.flow div{border-right:0;border-bottom:1px solid var(--line)}.rail{position:static}.rail ul{display:none}.card{padding:22px}.brand img:first-child{height:30px}.brand img:last-child{height:38px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="top"><div class="bar">
+<a class="brand" href="#beranda"><img src="img/satria-muda.png" alt="Pusat Prestasi Satria Muda Telkom University Purwokerto"><i></i><img src="img/kemahasiswaan.png" alt="Kemahasiswaan Telkom University Purwokerto"></a>
+<nav id="nav"><a href="#beranda" data-v="beranda">Beranda</a><a href="#daftar" data-v="daftar">Daftar</a><a href="#info" data-v="info">Info skema</a></nav></div></header>
+
+<!-- BERANDA -->
+<main class="view" id="v-beranda">
+<div class="hero"><div class="wrap"><div>
+<h1>Temukan tim dan daftarkan judul <em>PKM 2027</em></h1>
+<p>Pendataan awal untuk mahasiswa Telkom University Purwokerto. Sudah punya tim, masih mencari anggota, atau belum punya tim sama sekali, semuanya bisa mendaftar di sini.</p>
+<div class="btns"><a class="btn" href="#daftar">Mulai mendaftar</a><a class="btn alt" href="#info">Lihat skema PKM</a></div></div>
+<svg class="art" viewBox="0 0 400 360" aria-hidden="true"><circle class="dot" cx="150" cy="60" r="30" fill="#d6001c"/>
+<path class="r1" d="M20 120C90 175 190 110 270 100C330 95 360 130 345 190C330 250 250 300 160 340C230 270 250 220 215 180C150 160 80 190 20 120Z" fill="#d6001c"/>
+<path class="r2" d="M90 215C150 235 230 200 270 170C285 215 250 255 190 270C150 280 110 255 90 215Z" fill="#8a8484"/></svg></div></div>
+<div class="wrap"><div class="stats" aria-label="Ringkasan pendaftar">
+<div><b data-s="total">–</b><span>Pendaftar masuk</span></div><div><b data-s="lengkap">–</b><span>Tim lengkap</span></div><div><b data-s="butuh">–</b><span>Tim butuh anggota</span></div><div><b data-s="belum">–</b><span>Mencari tim</span></div><div><b data-s="judul">–</b><span>Judul tercatat</span></div></div>
+<section class="blk"><h2>Pilih jalurmu</h2><p class="lead">Klik salah satu, formulir akan terbuka dengan pilihan yang sudah terisi.</p>
+<div class="paths">
+<div class="path"><h3>Tim sudah lengkap</h3><p>Catat nama tim, anggota, dan judulmu, lalu gabung grup Pejuang PKM TUP 2027.</p><button data-jalur="Sudah punya tim (lengkap)">Pilih jalur ini</button></div>
+<div class="path"><h3>Tim masih butuh anggota</h3><p>Daftarkan timmu dan sebutkan prodi yang dicari. Kamu akan diarahkan ke grup Cari Tim.</p><button data-jalur="Sudah punya tim (butuh anggota)">Pilih jalur ini</button></div>
+<div class="path"><h3>Belum punya tim</h3><p>Pilih skema yang kamu minati dan ceritakan keahlianmu. Cari tim lewat grup Cari Tim.</p><button data-jalur="Belum punya tim">Pilih jalur ini</button></div></div></section>
+<section class="blk" style="padding-bottom:60px"><h2>Cuma tiga langkah</h2><p class="lead">Kurang dari lima menit.</p>
+<div class="flow"><div><b>Isi data diri</b><span>Nama, NIM, prodi, dan kontak.</span></div><div><b>Atur tim</b><span>Data tim, atau minat dan keahlianmu.</span></div><div><b>Catat judul</b><span>Belum ada judul? Boleh dilewati.</span></div></div></section></div></main>
+
+<!-- DAFTAR -->
+<main class="view" id="v-daftar"><div class="wrap two">
+<aside class="rail"><h2>Formulir pendaftaran</h2><div class="pb"><i id="pbar"></i></div><ul id="rail"></ul></aside>
+<div class="card"><form id="f" novalidate autocomplete="on"><input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
 <section class="step" data-n="1"><h2>Data diri</h2><p class="hint">Isian bertanda * wajib diisi.</p>
 <label class="q" for="nama">Nama lengkap <i>*</i></label><input type="text" id="nama" name="nama" data-req>
 <label class="q" for="nim">NIM <i>*</i></label><input type="text" id="nim" name="nim" inputmode="numeric" data-req>
 <label class="q" for="prodi">Program studi <i>*</i></label>
-<select id="prodi" name="prodi" data-req><option value="">Pilih program studi</option>
-<option>S1 Teknik Informatika</option><option>S1 Rekayasa Perangkat Lunak</option><option>S1 Sistem Informasi</option><option>S1 Sains Data</option><option>S1 Bisnis Digital</option><option>S1 Teknik Telekomunikasi</option><option>S1 Teknik Elektro</option><option>S1 Teknik Biomedis</option><option>S1 Teknik Industri</option><option>S1 Teknik Logistik</option><option>S1 Teknologi Pangan</option><option>S1 Desain Komunikasi Visual</option><option>S1 Desain Produk</option><option>D3 Teknik Telekomunikasi</option></select>
+<select id="prodi" name="prodi" data-req><option value="">Pilih program studi</option><option>S1 Teknik Informatika</option><option>S1 Rekayasa Perangkat Lunak</option><option>S1 Sistem Informasi</option><option>S1 Sains Data</option><option>S1 Bisnis Digital</option><option>S1 Teknik Telekomunikasi</option><option>S1 Teknik Elektro</option><option>S1 Teknik Biomedis</option><option>S1 Teknik Industri</option><option>S1 Teknik Logistik</option><option>S1 Teknologi Pangan</option><option>S1 Desain Komunikasi Visual</option><option>S1 Desain Produk</option><option>D3 Teknik Telekomunikasi</option></select>
 <label class="q" for="wa">Nomor WhatsApp aktif <i>*</i></label><input type="tel" id="wa" name="wa" placeholder="08xxxxxxxxxx" data-req data-type="wa">
 <label class="q" for="email">Email <i>*</i></label><input type="email" id="email" name="email" data-req data-type="email">
 <div class="q">Apakah kamu sudah punya tim PKM? <i>*</i></div>
 <label class="opt"><input type="radio" name="statusTim" value="Sudah punya tim (lengkap)" data-req>Sudah punya tim, anggota sudah lengkap</label>
 <label class="opt"><input type="radio" name="statusTim" value="Sudah punya tim (butuh anggota)">Sudah punya tim, tapi masih butuh anggota</label>
-<label class="opt"><input type="radio" name="statusTim" value="Belum punya tim">Belum punya tim</label>
-</section>
+<label class="opt"><input type="radio" name="statusTim" value="Belum punya tim">Belum punya tim</label></section>
 
 <section class="step" data-n="2" hidden><h2>Tim</h2>
 <div class="box" id="boxTim" hidden>
@@ -54,22 +119,22 @@ button.alt{background:transparent;color:var(--m)}button:disabled{opacity:.5}#err
 <label class="q" for="anggota">Daftar anggota <i>*</i></label><p class="hint">Satu orang per baris: Nama – NIM – Prodi</p><textarea id="anggota" name="anggota" data-req></textarea>
 <label class="q" for="dosen">Dosen pembimbing (opsional)</label><input type="text" id="dosen" name="dosen">
 <label class="q" for="ormawa">ORMAWA / Study Club (opsional, isi "-" jika tidak ada)</label><input type="text" id="ormawa" name="ormawa">
-<div class="box" id="boxButuh" hidden><label class="q" for="butuh">Butuh anggota dari prodi apa?</label><input type="text" id="butuh" name="butuhAnggota" placeholder="Contoh: Teknik Biomedis, Desain Komunikasi Visual"></div>
-</div>
+<div class="box" id="boxButuh" hidden><label class="q" for="butuh">Butuh anggota dari prodi apa?</label><input type="text" id="butuh" name="butuhAnggota" placeholder="Contoh: Teknik Biomedis, Desain Komunikasi Visual"></div></div>
 <div class="box" id="boxCari" hidden>
-<div class="q">Skema PKM yang diminati <i>*</i></div><p class="hint">Boleh pilih lebih dari satu.</p>
-<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-RE" data-req>PKM-RE (Riset Eksakta)</label>
-<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-PM">PKM-PM (Pengabdian Masyarakat)</label>
-<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-PI">PKM-PI (Penerapan Iptek)</label>
-<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-K">PKM-K (Kewirausahaan)</label>
-<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-KC">PKM-KC (Karsa Cipta)</label>
-<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-KI">PKM-KI (Karya Inovatif)</label>
-<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-GFT">PKM-GFT (Gagasan Futuristik Tertulis)</label>
-<label class="opt"><input type="checkbox" name="skemaMinat" value="PKM-VGK">PKM-VGK (Video Gagasan Konstruktif)</label>
-<label class="opt"><input type="checkbox" name="skemaMinat" value="Belum tahu">Belum tahu</label>
+<div class="q">Skema PKM yang paling kamu minati <i>*</i></div><p class="hint">Pilih satu. Penjelasan tiap skema ada di menu Info skema.</p>
+<div class="grid2">
+<label class="opt"><input type="radio" name="skemaMinat" value="PKM-RE" data-req>PKM-RE · Riset Eksakta</label>
+<label class="opt"><input type="radio" name="skemaMinat" value="PKM-RSH">PKM-RSH · Riset Sosial Humaniora</label>
+<label class="opt"><input type="radio" name="skemaMinat" value="PKM-PM">PKM-PM · Pengabdian Masyarakat</label>
+<label class="opt"><input type="radio" name="skemaMinat" value="PKM-PI">PKM-PI · Penerapan Iptek</label>
+<label class="opt"><input type="radio" name="skemaMinat" value="PKM-K">PKM-K · Kewirausahaan</label>
+<label class="opt"><input type="radio" name="skemaMinat" value="PKM-KC">PKM-KC · Karsa Cipta</label>
+<label class="opt"><input type="radio" name="skemaMinat" value="PKM-KI">PKM-KI · Karya Inovatif</label>
+<label class="opt"><input type="radio" name="skemaMinat" value="PKM-GFT">PKM-GFT · Gagasan Futuristik Tertulis</label>
+<label class="opt"><input type="radio" name="skemaMinat" value="PKM-VGK">PKM-VGK · Video Gagasan Konstruktif</label>
+<label class="opt"><input type="radio" name="skemaMinat" value="Belum tahu">Belum tahu</label></div>
 <label class="q" for="keahlian">Bidang keahlian atau minat <i>*</i></label><input type="text" id="keahlian" name="keahlian" placeholder="Contoh: web dev, IoT, desain, riset pangan" data-req>
-<label class="q" for="ide">Ada ide topik? (opsional)</label><textarea id="ide" name="ide"></textarea>
-</div></section>
+<label class="q" for="ide">Ada ide topik? (opsional)</label><textarea id="ide" name="ide" data-max="150"></textarea></div></section>
 
 <section class="step" data-n="3" hidden><h2>Judul</h2>
 <div class="q">Apakah kamu/timmu sudah punya judul PKM? <i>*</i></div>
@@ -77,46 +142,85 @@ button.alt{background:transparent;color:var(--m)}button:disabled{opacity:.5}#err
 <label class="opt"><input type="radio" name="statusJudul" value="Belum punya judul">Belum, lewati saja</label>
 <div class="box" id="boxJudul" hidden>
 <label class="q" for="skema">Skema PKM <i>*</i></label>
-<select id="skema" name="skema" data-req><option value="">Pilih skema</option><option>PKM-RE</option><option>PKM-PM</option><option>PKM-PI</option><option>PKM-K</option><option>PKM-KC</option><option>PKM-KI</option><option>PKM-GFT</option><option>PKM-VGK</option><option>Belum menentukan skema</option></select>
-<label class="q" for="judul">Judul proposal <i>*</i></label><textarea id="judul" name="judul" data-req style="min-height:70px"></textarea>
-<label class="q" for="deskripsi">Deskripsi singkat ide (opsional)</label><p class="hint">Maksimal sekitar 150 kata.</p><textarea id="deskripsi" name="deskripsi"></textarea>
-</div></section>
+<select id="skema" name="skema" data-req><option value="">Pilih skema</option><option>PKM-RE</option><option>PKM-RSH</option><option>PKM-PM</option><option>PKM-PI</option><option>PKM-K</option><option>PKM-KC</option><option>PKM-KI</option><option>PKM-GFT</option><option>PKM-VGK</option><option>Belum menentukan skema</option></select>
+<label class="q" for="judul">Judul proposal <i>*</i></label><textarea id="judul" name="judul" data-req style="min-height:72px"></textarea>
+<label class="q" for="deskripsi">Deskripsi singkat ide (opsional)</label><p class="hint">Maksimal 150 kata.</p><textarea id="deskripsi" name="deskripsi" data-max="150"></textarea></div></section>
 
-<section class="step" data-n="4" hidden><h2>Terima kasih, datamu sudah tercatat</h2><div id="after"></div></section>
+<section class="step" data-n="4" hidden><div class="ok"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36"/><path d="M26 43l11 11 21-23"/></svg>
+<h2>Datamu sudah tercatat</h2><div id="after"></div></div></section>
 
 <div id="err" role="alert"></div>
-<div class="row" id="nav"><button type="button" class="alt" id="back">Kembali</button><button type="button" id="next">Lanjut</button></div>
-</form></main>
-<script>
+<div class="row" id="nav2"><button type="button" class="alt" id="back">Kembali</button><button type="button" id="next">Lanjut</button></div>
+</form></div></div></main>
 
-const ENDPOINT = "https://script.google.com/macros/s/AKfycbyHj2ekQJa6dFLXabGS9WS0AGrfzMOHyfIAZ3_RMkwjK_5aJnDhNMT-HXUjeru36Ro/exec";
-const LINK_CARI = "https://chat.whatsapp.com/GANTI_LINK_GRUP_CARI_TIM";
+<!-- INFO -->
+<main class="view" id="v-info"><div class="wrap" style="padding-bottom:30px">
+<section class="blk"><h2>Skema PKM</h2><p class="lead">Ringkasan singkat untuk membantu memilih. Ketentuan lengkap mengikuti Buku Panduan PKM terbaru dari Belmawa.</p>
+<div class="skema">
+<div class="sk"><b>PKM-RE</b><strong>Riset Eksakta</strong><span>Penelitian bidang sains dan teknologi.</span></div>
+<div class="sk"><b>PKM-RSH</b><strong>Riset Sosial Humaniora</strong><span>Penelitian bidang sosial, ekonomi, hukum, dan budaya.</span></div>
+<div class="sk"><b>PKM-PM</b><strong>Pengabdian kepada Masyarakat</strong><span>Program pemberdayaan bersama mitra masyarakat.</span></div>
+<div class="sk"><b>PKM-PI</b><strong>Penerapan Iptek</strong><span>Menerapkan ilmu dan teknologi untuk menyelesaikan masalah mitra.</span></div>
+<div class="sk"><b>PKM-K</b><strong>Kewirausahaan</strong><span>Merintis usaha produk atau jasa.</span></div>
+<div class="sk"><b>PKM-KC</b><strong>Karsa Cipta</strong><span>Merancang dan membuat karya atau prototipe.</span></div>
+<div class="sk"><b>PKM-KI</b><strong>Karya Inovatif</strong><span>Mengembangkan produk, alat, atau sistem yang inovatif.</span></div>
+<div class="sk"><b>PKM-GFT</b><strong>Gagasan Futuristik Tertulis</strong><span>Gagasan visioner untuk masa depan dalam bentuk tulisan.</span></div>
+<div class="sk"><b>PKM-VGK</b><strong>Video Gagasan Konstruktif</strong><span>Gagasan solusi isu bangsa dalam bentuk video.</span></div></div></section>
+<section class="blk" style="padding-bottom:50px"><h2>Pertanyaan umum</h2><p class="lead"></p>
+<details><summary>Belum punya judul, boleh mendaftar?</summary><p>Boleh. Pilih "Belum, lewati saja" di langkah Judul.</p></details>
+<details><summary>Siapa yang mengisi formulir untuk satu tim?</summary><p>Cukup satu orang, biasanya ketua. Anggota yang masih mencari tim mengisi sendiri lewat jalur Belum punya tim.</p></details>
+<details><summary>Apa bedanya dua grup WhatsApp?</summary><p>Grup Cari Tim untuk mempertemukan mahasiswa yang belum punya tim dengan tim yang butuh anggota. Grup Pejuang PKM TUP 2027 untuk tim yang sudah lengkap, berisi info dan pengumuman.</p></details>
+<details><summary>Apakah ini pengumpulan proposal?</summary><p>Bukan. Ini baru pendataan tim dan judul. Pengumpulan proposal diumumkan terpisah.</p></details></section></div></main>
+<footer>Pusat Prestasi Satria Muda · Kemahasiswaan Telkom University Purwokerto</footer>
+
+<script>
+// === GANTI 3 BARIS INI (lihat TUTORIAL.md) ===
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzVH6umsYs5gYRP9wpe31H6lkW6s-rKNphZQvXhLFj-JuVt5DCPhGqAf40xM1Vmey8/exec";
+const LINK_CARI = "https://chat.whatsapp.com/Dd59G07YmHzDk52TTuExsh";
 const LINK_PEJUANG = "https://chat.whatsapp.com/J74h7IiUIzg9nfOZsd29p7?mode=gi_t";
 // ============================================
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],f=$('#f');let cur=1;
-const T=["Data diri","Tim","Judul","Selesai"];
-function bar(){$('#bar').innerHTML=T.map((t,i)=>{const n=i+1,s=(n<cur||cur==4)?'done':n==cur?'now':'todo';
-return `<li class="${s}"><span>${s=='done'?'✓':n}</span><b>${t}</b><small>${s=='done'?'Selesai':s=='now'?'Sedang diisi':'Belum dimulai'}</small></li>`}).join('')}
+/* routing */
+function route(){const v=(location.hash||'#beranda').slice(1);const id=['beranda','daftar','info'].includes(v)?v:'beranda';
+$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+id));$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===id));scrollTo(0,0)}
+addEventListener('hashchange',route);
+/* statistik ringkas (hanya angka, tanpa data pribadi) */
+async function stats(){if(!ENDPOINT.startsWith('http'))return;try{const r=await fetch(ENDPOINT+'?stats=1');const s=await r.json();
+$$('[data-s]').forEach(el=>{const to=+s[el.dataset.s]||0;let n=0;const st=Math.max(1,Math.ceil(to/25));const t=setInterval(()=>{n=Math.min(to,n+st);el.textContent=n;if(n>=to)clearInterval(t)},30)})}catch(e){}}
+/* langkah */
+const T=["Data diri","Tim","Judul"];
+function bar(){$('#pbar').style.width=(cur>=4?100:(cur-1)/3*100+8)+'%';
+$('#rail').innerHTML=T.map((t,i)=>{const n=i+1,s=(cur==4||n<cur)?'done':n==cur?'now':'';return `<li class="${s}">${t}<small>${s=='done'?'Selesai':s=='now'?'Sedang diisi':''}</small></li>`}).join('')}
 function show(n){cur=n;$$('.step').forEach(s=>s.hidden=s.dataset.n!=n);$('#err').textContent='';
-$('#back').style.visibility=(n==1||n==4)?'hidden':'visible';$('#next').textContent=n==3?'Kirim data':'Lanjut';
-if(n==4)$('#nav').hidden=true;bar();scrollTo({top:0,behavior:'smooth'})}
+$('#back').style.visibility=(n==1||n==4)?'hidden':'visible';$('#next').textContent=n==3?'Kirim data':'Lanjut';$('#nav2').hidden=n==4;bar();if(n>1)scrollTo({top:0,behavior:'smooth'})}
 const val=n=>f.elements[n]?f.elements[n].value:'';
-f.addEventListener('change',()=>{const t=val('statusTim'),j=val('statusJudul');
+function sync(){const t=val('statusTim'),j=val('statusJudul');
 $('#boxTim').hidden=!t.startsWith('Sudah');$('#boxButuh').hidden=t!=='Sudah punya tim (butuh anggota)';
-$('#boxCari').hidden=t!=='Belum punya tim';$('#boxJudul').hidden=j!=='Sudah punya judul'});
-function fail(el,m){$('#err').textContent=m;el.focus();return false}
+$('#boxCari').hidden=t!=='Belum punya tim';$('#boxJudul').hidden=j!=='Sudah punya judul'}
+f.addEventListener('change',sync);
+$$('[data-jalur]').forEach(b=>b.onclick=()=>{[...f.elements.statusTim].forEach(r=>r.checked=r.value===b.dataset.jalur);sync();show(1);location.hash='#daftar'});
+/* hitung kata */
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+$$('textarea[data-max]').forEach(ta=>{const max=+ta.dataset.max,c=document.createElement('div');c.className='wc';ta.after(c);
+const up=()=>{const w=words(ta.value),o=w>max;ta.classList.toggle('over',o);c.classList.toggle('over',o);
+c.innerHTML=o?`<span>Melebihi batas! Maksimal ${max} kata, kurangi ${w-max} kata.</span><span>${w} / ${max}</span>`:`<span></span><span>${w} / ${max} kata</span>`};
+ta.addEventListener('input',up);up()});
+/* validasi */
+function fail(el,m){$('#err').textContent=m;el.classList.add('bad');el.focus();el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>el.classList.remove('bad'),2500);return false}
 function check(n){for(const el of $$(`.step[data-n="${n}"] [data-req]`)){if(el.closest('[hidden]'))continue;
-if(el.type=='radio'||el.type=='checkbox'){if(!f.querySelector(`[name="${el.name}"]:checked`))return fail(el,'Pilih salah satu opsi yang wajib diisi.');continue}
+if(el.type=='radio'){if(!f.querySelector(`[name="${el.name}"]:checked`))return fail(el,'Pilih salah satu opsi yang wajib diisi.');continue}
 const v=el.value.trim();if(!v)return fail(el,'Masih ada isian wajib (*) yang kosong.');
 if(el.dataset.type=='email'&&!/^\S+@\S+\.\S+$/.test(v))return fail(el,'Format email belum benar.');
-if(el.dataset.type=='wa'&&v.replace(/\D/g,'').length<9)return fail(el,'Nomor WhatsApp belum benar.')}return true}
+if(el.dataset.type=='wa'&&v.replace(/\D/g,'').length<9)return fail(el,'Nomor WhatsApp belum benar.')}
+for(const ta of $$(`.step[data-n="${n}"] textarea[data-max]`)){if(ta.closest('[hidden]'))continue;const w=words(ta.value);
+if(w>+ta.dataset.max)return fail(ta,`Maksimal ${ta.dataset.max} kata. Teksmu melebihi ${w-ta.dataset.max} kata, persingkat dulu.`)}return true}
 async function send(){if(f.hp.value)return;if(!ENDPOINT.startsWith('http'))return($('#err').textContent='Alamat Apps Script belum diisi di index.html.');
-const d={};for(const[k,v]of new FormData(f))d[k]=d[k]?d[k]+', '+v:v;
-$$('.box[hidden] [name]').forEach(e=>delete d[e.name]);delete d.hp;const b=$('#next');b.disabled=true;b.textContent='Mengirim…';
+const d={};for(const[k,v]of new FormData(f))d[k]=d[k]?d[k]+', '+v:v;$$('.box[hidden] [name]').forEach(e=>delete d[e.name]);delete d.hp;
+const b=$('#next');b.disabled=true;b.textContent='Mengirim…';
 try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
-const cari=d.statusTim!=='Sudah punya tim (lengkap)',l=cari?LINK_CARI:LINK_PEJUANG;
-$('#after').innerHTML=`<p>${cari?'Langkah berikutnya: gabung grup <b>Cari Tim PKM TUP 2027</b> untuk bertemu calon anggota atau tim.':'Langkah berikutnya: gabung grup <b>Pejuang PKM TUP 2027</b> untuk info dan pengumuman.'}</p><div class="done-box"><a class="btn" href="${l}" target="_blank" rel="noopener">Gabung grup WhatsApp</a></div>`;
-show(4)}catch(e){$('#err').textContent='Gagal mengirim. Periksa koneksi internet lalu coba lagi.';b.disabled=false;b.textContent='Kirim data'}}
-$('#next').onclick=()=>{if(!check(cur))return;cur==3?send():show(cur+1)};
-$('#back').onclick=()=>show(cur-1);show(1);
+const cari=d.statusTim!=='Sudah punya tim (lengkap)';
+$('#after').innerHTML=`<p>${cari?'Langkah berikutnya: gabung grup <b>Cari Tim PKM TUP 2027</b> untuk bertemu calon anggota atau tim.':'Langkah berikutnya: gabung grup <b>Pejuang PKM TUP 2027</b> untuk info dan pengumuman.'}</p><a class="btn" href="${cari?LINK_CARI:LINK_PEJUANG}" target="_blank" rel="noopener">Gabung grup WhatsApp</a>`;show(4)}
+catch(e){$('#err').textContent='Gagal mengirim. Periksa koneksi internet lalu coba lagi.';b.disabled=false;b.textContent='Kirim data'}}
+$('#next').onclick=()=>{if(!check(cur))return;cur==3?send():show(cur+1)};$('#back').onclick=()=>show(cur-1);
+route();show(1);stats();
 </script></body></html>
